@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h2>danh sách dự án</h2>
+<a th:href="@{/project/add}">Thêm mới</a>
+<p th:if="${#lists.isEmpty(projects)}">chưa có dự án nào</p>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>client</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Budget</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="p:${projects}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.projectName}"></td>
+        <td th:text="${p.client}"></td>
+        <td th:text="${p.startDate}"></td>
+        <td th:text="${p.endDate}"></td>
+        <td th:text="${p.budget}"></td>
+        <td th:text="${p.status}"></td>
+        <td>
+            <a th:href="@{/project/edit/{id}(id=${p.id})}">sửa</a>
+            <a th:href="@{/project/delete/{id}(id=${p.id})}" onclick="return confirm('xóa?')">xóa</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

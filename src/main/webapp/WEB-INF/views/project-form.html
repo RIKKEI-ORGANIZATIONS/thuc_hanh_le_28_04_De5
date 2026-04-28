@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Form dự án</h2>
+
+<p style="color:red" th:text="${error}"></p>
+
+<form th:action="@{/project/save}" th:object="${project}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <input type="text" th:field="*{projectName}" placeholder="Tên dự án"/><br>
+
+    <input type="text" th:field="*{client}" placeholder="Khách hàng"/><br>
+
+    <input type="date" th:field="*{startDate}"/><br>
+
+    <input type="date" th:field="*{endDate}"/><br>
+
+    <input type="number" th:field="*{budget}"/><br>
+
+    <select th:field="*{status}">
+        <option value="Mới">Mới</option>
+        <option value="Đang thực hiện">Đang thực hiện</option>
+        <option value="Hoàn thành">Hoàn thành</option>
+    </select><br>
+
+    <button type="submit">Lưu</button>
+
+</form>
+
+</body>
+</html>
